@@ -24,6 +24,13 @@ scripts/static-routes.mjs  per-route HTML copies for Pages (runs after vite buil
 brand/                  generators for everything in public/ that is an image
 ```
 
+## Standalone pages
+
+`public/hndl/index.html` (served at enigma.sh/hndl/) is the password-locked HNDL simulator: one
+self-contained file, encrypted at rest, decrypted in the browser. It is built outside this repo
+(`stylus/examples/hndl`, `node build.js`, which writes `~/Projects/ets/hndl-simulator/index.html`);
+copy that output here, don't edit it. It is deliberately not in `sitemap.xml`.
+
 ## Commands
 
 ```bash
