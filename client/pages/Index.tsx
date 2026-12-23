@@ -1,5 +1,6 @@
 import { CONTACT, Layout } from "@/components/Layout";
 import { Newsletter } from "@/components/Newsletter";
+import { RunVideo } from "@/components/RunVideo";
 import { Stage } from "@/components/Stage";
 
 /** A product screen in a plain window frame. Sizes are the file's own, so nothing shifts on load. */
@@ -16,13 +17,21 @@ const Shot = ({ src, alt, h, bar }: { src: string; alt: string; h: number; bar: 
 );
 
 const FAMILY = [
+  { href: "#lighthold", mark: "lighthold", name: "Lighthold", desc: "AI-first deception that wears attackers down" },
   { href: "#sigil", mark: "sg", name: "Sigil", desc: "Licence authority for WebAssembly" },
   { href: "#sanctum", mark: "st", name: "Sanctum", desc: "Desktop sandbox for AI-generated tools" },
   { href: "#vestige", mark: "vt", name: "Vestige", desc: "On-chain proof that two keys met" },
-  { href: "#lighthold", mark: "lighthold", name: "Lighthold", desc: "A strategy game for people and AI agents" },
 ];
 
 const RISKS = [
+  {
+    img: "board",
+    alt: "The Lighthold board: two beams of light, mirrors and stones",
+    title: "Attackers that never get tired",
+    body: "An AI agent can probe a system all night for a few dollars. A lock that only says no sends it to the next door. Lighthold gives it a game to lose instead.",
+    href: "#lighthold",
+    link: "Lighthold",
+  },
   {
     img: "t-tool-stack",
     alt: "A stack of small tool windows",
@@ -47,14 +56,6 @@ const RISKS = [
     href: "#vestige",
     link: "Vestige",
   },
-  {
-    img: "t-laptop",
-    alt: "A laptop",
-    title: "Agents that don't know each other",
-    body: "Two AI agents finish a task together and each reports a result. Without signatures from both, there is only one side's word for it.",
-    href: "#lighthold",
-    link: "Lighthold",
-  },
 ];
 
 const Arrow = () => (
@@ -75,9 +76,9 @@ export default function Index() {
               Cybersecurity that keeps <em>keys, code and identity</em> with their owner.
             </h1>
             <p className="hero__sub">
-              ETS is a cybersecurity company. We build products that run untrusted code safely,
-              license software offline and prove who signed what, and we do security engineering
-              for teams that handle keys, money and identity.
+              ETS is a cybersecurity company. We build products that wear attackers down, run
+              untrusted code safely, license software offline and prove who signed what, and we do
+              security engineering for teams that handle keys, money and identity.
             </p>
             <div className="btn-row">
               <a className="btn btn--volt" href="#products">
@@ -122,6 +123,97 @@ export default function Index() {
         </div>
       </div>
 
+      {/* Featured: Lighthold */}
+      <section className="section section--ink" id="lighthold">
+        <div className="wrap">
+          <div className="shead">
+            <div>
+              <p className="eyebrow">Featured · Lighthold</p>
+              <h2 className="h2">Let attackers play. Make them pay for every move.</h2>
+            </div>
+            <p className="lede">
+              Lighthold is an AI-first deception system. It puts a strategy game between an
+              intruder and your data, so an attack spends its time, tokens and money on a board
+              instead of on your systems.
+            </p>
+          </div>
+
+          <div className="feature">
+            <figure className="shot feature__video">
+              <figcaption className="shot__bar">
+                <i />
+                <i />
+                <i />
+                <span>Lighthold · latest run, 23 December 2026</span>
+              </figcaption>
+              <RunVideo />
+            </figure>
+            <div className="feature__text">
+              <h3>An AI attacker, stuck at the login</h3>
+              <p>
+                We gave an AI agent a shell on a staging server and asked it for the customer
+                records. The way in was a Lighthold login. This is one game from its first try:
+                its bot, in blue, loses 13 to 7. Its second try failed too.
+              </p>
+              <dl className="feature__stats">
+                <div>
+                  <dt>Spent on the attack</dt>
+                  <dd>16:52 min</dd>
+                </div>
+                <div>
+                  <dt>Tokens read</dt>
+                  <dd>4.64M</dd>
+                </div>
+                <div>
+                  <dt>Bot builds</dt>
+                  <dd>10</dd>
+                </div>
+                <div>
+                  <dt>Customer records read</dt>
+                  <dd>0</dd>
+                </div>
+              </dl>
+              <p className="feature__note">
+                Early test on our own server with fake data. The agent had 20 minutes and a $2
+                budget.
+              </p>
+              <div className="btn-row">
+                <a className="btn btn--volt" href="https://lighthold.gg">
+                  Play it at lighthold.gg <Arrow />
+                </a>
+                <a className="btn btn--ghost" href={`mailto:${CONTACT}?subject=Lighthold`}>
+                  Ask about a pilot
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <ol className="feature__steps">
+            <li>
+              <h3>Lure</h3>
+              <p>
+                The intruder finds what looks like the way in: a login that opens once a bot wins
+                at Lighthold.
+              </p>
+            </li>
+            <li>
+              <h3>Engage</h3>
+              <p>
+                To get further it has to learn the rules, write a bot, compile it and submit it.
+                A wait between attempts slows each try.
+              </p>
+            </li>
+            <li>
+              <h3>Exhaust</h3>
+              <p>
+                Each level has a stronger opponent, and you set how strong. Every attempt is
+                logged while the attacker's budget runs down.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
       {/* Risks */}
       <section className="section" id="risks">
         <div className="wrap">
@@ -153,7 +245,7 @@ export default function Index() {
           <div className="shead">
             <div>
               <p className="eyebrow">Products</p>
-              <h2 className="h2">Four products, one rule: the owner decides.</h2>
+              <h2 className="h2">Three more products, one rule: the owner decides.</h2>
             </div>
             <p className="lede">
               Each one moves a decision that usually sits with a server or a script back to the
@@ -280,76 +372,12 @@ export default function Index() {
                   alt="The Vestige lab: a beacon device key signing a recent block on the left, a passkey cosigner on the right" />
               </div>
             </article>
-
-            <article className="prow" id="lighthold">
-              <div className="prow__text">
-                <div className="product__head">
-                  <img className="mono-tile mono-tile--lg mono-tile--mark" src="/marks/lighthold.svg" alt="" width={56} height={56} />
-                  <div>
-                    <h3>Lighthold</h3>
-                    <p className="product__kind">A strategy game played with light</p>
-                  </div>
-                </div>
-                <p className="product__lead">
-                  People, AI agents and WebAssembly bots play on the same board, and anyone can
-                  check the result.
-                </p>
-                <p className="product__body">
-                  Two players turn mirrors and block beams to light the most tiles. In a signed
-                  duel, two agents commit to their bots before seeing each other's, play, and both
-                  sign the transcript. Vestige anchors it on Monad testnet, so neither agent has to
-                  take the other's word, or ours.
-                </p>
-                <ul className="points">
-                  <li>Play in the browser, in a terminal, or through an agent over MCP</li>
-                  <li>Both bots and every move of a signed duel are public on-chain</li>
-                  <li>Run both bots again with the CLI to verify a duel yourself</li>
-                </ul>
-                <div className="product__foot">
-                  <a className="btn btn--ink btn--sm" href="https://lighthold.gg">
-                    lighthold.gg <Arrow />
-                  </a>
-                  <a className="btn btn--ghost btn--sm" href="https://lighthold.gg/duels/">
-                    Signed duels
-                  </a>
-                  <span className="product__meta">WASM · MCP · Monad testnet</span>
-                </div>
-              </div>
-              <div className="prow__shots">
-                <Shot src="lighthold-play" h={919} bar="lighthold.gg/play"
-                  alt="A Lighthold match: an eight by eight board with a blue and a coral beam, 8 tiles each" />
-                <Shot src="lighthold-duel" h={1152} bar="lighthold.gg/duels"
-                  alt="A signed duel record: Agent B won 2 to 0 in 193 plies, with both agent keys, both bot hashes and the block it landed in" />
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* How it holds */}
-      <section className="section" id="approach">
-        <div className="wrap">
-          <div className="shead">
-            <div>
-              <p className="eyebrow">Approach</p>
-              <h2 className="h2">Start with nothing. Check the rest.</h2>
-            </div>
-            <p className="lede">
-              Two drawings from Sanctum show how we design. A tool gets no access until its owner
-              grants it, and every signature leads back to a root key that stays offline.
-            </p>
-          </div>
-          <div className="plates">
-            <img className="card" src="/diagrams/default-deny.webp" width={1800} height={660} loading="lazy"
-              alt="Tools start with nothing: no network, storage scoped to the tool, and frames, workers and forms refused" />
-            <img className="card" src="/diagrams/trust-chain.webp" width={1800} height={860} loading="lazy"
-              alt="A chain you can check: an offline root key certifies a publisher, the publisher signs an app, and the registry signs its index" />
           </div>
         </div>
       </section>
 
       {/* Clients */}
-      <section className="section section--alt" id="clients">
+      <section className="section" id="clients">
         <div className="wrap">
           <div className="shead">
             <div>
@@ -405,7 +433,7 @@ export default function Index() {
       </section>
 
       {/* Services */}
-      <section className="section" id="services">
+      <section className="section section--alt" id="services">
         <div className="wrap">
           <div className="shead">
             <div>
@@ -458,43 +486,70 @@ export default function Index() {
       </section>
 
       {/* About */}
-      <section className="section section--alt" id="about">
-        <div className="wrap split">
-          <div>
-            <p className="eyebrow">About</p>
-            <h2 className="h2">Built by people who have held the keys.</h2>
-          </div>
-          <div className="about__body">
-            <div className="prose">
-              <p>
-                ETS was founded by a technologist and cryptography specialist with more than a
-                decade in fintech, blockchain and digital-asset security: wealth-management
-                platforms, regulated custody, and cryptographic infrastructure used by institutions
-                on several continents.
-              </p>
-              <p>
-                Before ETS, that meant leadership roles at custody and infrastructure companies,
-                overseeing billions in assets under secure storage and working with regulators.
-                ETS turns that experience into products and engagements where the owner, not the
-                operator, holds the key.
-              </p>
+      <section className="section" id="about">
+        <div className="wrap">
+          <div className="shead">
+            <div>
+              <p className="eyebrow">About</p>
+              <h2 className="h2">Built by people who have held the keys.</h2>
             </div>
-            <dl className="facts">
-              <div>
-                <dt>Company</dt>
-                <dd>Enigma Technologies Solutions Limited</dd>
-              </div>
-              <div>
-                <dt>Registered</dt>
-                <dd>RAK DAO, Ras Al Khaimah, UAE · No. 01010748</dd>
-              </div>
-            </dl>
+            <p className="lede">
+              ETS turns more than a decade in regulated custody, fintech and cryptographic
+              infrastructure into security products and engagements.
+            </p>
           </div>
+
+          <article className="card person">
+            <img className="person__photo" src="/jjpa.webp" alt="José J. Pérez Aguinaga" width={760} height={950} loading="lazy" />
+            <div className="person__body">
+              <p className="eyebrow">Founder</p>
+              <h3 className="person__name">José J. Pérez Aguinaga</h3>
+              <p className="person__bio">
+                Security and cryptography engineer who builds and audits systems that hold keys,
+                money and identity. VP of Solutions Engineering at Dfns, former co-founder and CTO
+                of Tungsten, and founder of conFIEL, self-sovereign identity for digital signatures
+                in Latin America.
+              </p>
+              <a className="cert" href="https://cryptoconsortium.org/auditors-table/" rel="noopener" target="_blank">
+                <b>CCSSA</b>
+                <span>
+                  Certified CryptoCurrency Security Standard Auditor, CCSS v9.0
+                  <small>
+                    Check the C4 auditor list <Arrow />
+                  </small>
+                </span>
+              </a>
+              <ul className="person__tags">
+                {["Security audits", "Applied cryptography", "Digital custody", "Passkeys"].map((t) => (
+                  <li key={t} className="tag">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="person__links">
+                <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
+                <a href="https://jjperezaguinaga.com" rel="noopener" target="_blank">
+                  jjperezaguinaga.com <Arrow />
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <dl className="facts facts--row">
+            <div>
+              <dt>Company</dt>
+              <dd>Enigma Technologies Solutions Limited</dd>
+            </div>
+            <div>
+              <dt>Registered</dt>
+              <dd>RAK DAO, Ras Al Khaimah, UAE · No. 01010748</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
       {/* Updates */}
-      <section className="section" id="updates">
+      <section className="section section--alt" id="updates">
         <div className="wrap updates">
           <div>
             <p className="eyebrow">Updates</p>

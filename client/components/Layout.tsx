@@ -5,6 +5,7 @@ export const CONTACT = "ultra@enigma.sh";
 // Plain anchors, not router links: "/#section" from another page needs the
 // browser's own scroll-to-fragment, which a client-side navigation skips.
 const NAV = [
+  { href: "/#lighthold", label: "Lighthold" },
   { href: "/#products", label: "Products" },
   { href: "/#clients", label: "Clients" },
   { href: "/#services", label: "Services" },
@@ -60,6 +61,9 @@ export function Layout({ children }: { children: ReactNode }) {
               <h4>Products</h4>
               <ul>
                 <li>
+                  <a href="https://lighthold.gg">Lighthold</a>
+                </li>
+                <li>
                   <a href="https://sigil.enigma.sh">Sigil</a>
                 </li>
                 <li>
@@ -67,9 +71,6 @@ export function Layout({ children }: { children: ReactNode }) {
                 </li>
                 <li>
                   <a href="https://vestige.enigma.sh">Vestige</a>
-                </li>
-                <li>
-                  <a href="https://lighthold.gg">Lighthold</a>
                 </li>
               </ul>
             </div>

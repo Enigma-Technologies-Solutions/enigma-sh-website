@@ -73,9 +73,6 @@ const jobs = {
   "t-site-verify": [ex("site-verify"), ...TILE],
   "t-http2-server": [ex("http2-server"), ...TILE],
   "t-e2e": [ex("e2e"), ...TILE],
-  // In the sections below the hero
-  "trust-chain": [st("trust-chain"), 1800, 860],
-  "default-deny": [st("default-deny"), 1800, 660],
 };
 
 async function render(name) {

@@ -19,6 +19,7 @@ client/
   components/Layout.tsx nav and footer, shared by every page
   components/Newsletter.tsx  sign-up form (see "Newsletter" below)
   components/Stage.tsx  the hero's rotating drawings; one entrance style per scene (CSS)
+  components/RunVideo.tsx  the Lighthold run; plays muted while on screen
   pages/                Index, Privacy, NotFound
 public/                 favicons, og.png, manifest, robots.txt, sitemap.xml, CNAME
 scripts/static-routes.mjs  per-route HTML copies for Pages (runs after vite build)
@@ -57,7 +58,10 @@ hand-edit their output.
 `public/diagrams/` is written by `pnpm diagrams` (`brand/gen-diagrams.mjs`) from the Stylus
 repo's drawings; don't hand-edit it. `public/shots/` holds real product screens with made-up data:
 Sigil's portal on a local dev server, Sanctum's own React UI with stubbed Tauri commands, and
-the public Vestige lab and lighthold.gg pages. Never capture a real customer's account.
+the public Vestige lab. Never capture a real customer's account.
+
+`public/video/lighthold-run.mp4` is a replay from the Lighthold pilot (`~/Projects/lighthold-pilot`,
+`movies/`). The numbers beside it on the home page belong to that run: change both together.
 
 ## Adding a page
 
