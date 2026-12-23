@@ -52,7 +52,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 <span>Enigma Technologies Solutions</span>
               </a>
               <p className="foot__blurb">
-                Security products and cryptography services. Keys, code and identity stay with
+                Cybersecurity products and engineering. Keys, code and identity stay with
                 their owner.
               </p>
             </div>
@@ -68,13 +68,16 @@ export function Layout({ children }: { children: ReactNode }) {
                 <li>
                   <a href="https://vestige.enigma.sh">Vestige</a>
                 </li>
+                <li>
+                  <a href="https://lighthold.gg">Lighthold</a>
+                </li>
               </ul>
             </div>
             <div>
               <h4>Services</h4>
               <ul>
                 <li>
-                  <a href="/services/key-generation-ceremony">Key generation ceremony</a>
+                  <a href="/#services">Security assessments</a>
                 </li>
                 <li>
                   <a href="/#services">Security engineering</a>
