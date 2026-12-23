@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Lighthold</title>
+  <rect width="64" height="64" fill="#F7F4EC"/>
+  <g transform="rotate(45 32 32) translate(14 14) scale(2)">
+    <rect x="1" y="1" width="16" height="16" rx="2" fill="none" stroke="#A53C22" stroke-width="2"/>
+    <rect x="7" y="2" width="9" height="9" rx="1" fill="#E58155" transform="translate(0 5)"/>
+  </g>
+</svg>

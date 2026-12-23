@@ -8,7 +8,8 @@
     "preview": "vite preview --port 5000",
     "typecheck": "tsc",
     "format.fix": "prettier --write .",
-    "brand": "node brand/gen-brand.mjs"
+    "brand": "node brand/gen-brand.mjs",
+    "diagrams": "node brand/gen-diagrams.mjs"
   },
   "devDependencies": {
     "@swc/core": "^1.13.3",

@@ -18,7 +18,9 @@ client/
   global.css            fonts + Tailwind's base reset (no utility classes are used)
   components/Layout.tsx nav and footer, shared by every page
   components/Newsletter.tsx  sign-up form (see "Newsletter" below)
-  pages/                Index, KeyGenerationCeremony, Privacy, NotFound
+  components/Stage.tsx  the hero's rotating drawings; one entrance style per scene (CSS)
+  components/RunVideo.tsx  the Lighthold run; plays muted while on screen
+  pages/                Index, Privacy, NotFound
 public/                 favicons, og.png, manifest, robots.txt, sitemap.xml, CNAME
 scripts/static-routes.mjs  per-route HTML copies for Pages (runs after vite build)
 brand/                  generators for everything in public/ that is an image
@@ -50,6 +52,16 @@ black 3:2 tile, "ETS" in Inter 800. `brand/gen-mark.py` (needs `pip install font
 brotli`) writes `brand/badge.svg` and `public/favicon.svg` from the font outlines;
 `brand/gen-brand.mjs` renders the PNGs, `favicon.ico` and `og.png` from them. Don't
 hand-edit their output.
+
+## Diagrams and screenshots
+
+`public/diagrams/` is written by `pnpm diagrams` (`brand/gen-diagrams.mjs`) from the Stylus
+repo's drawings; don't hand-edit it. `public/shots/` holds real product screens with made-up data:
+Sigil's portal on a local dev server, Sanctum's own React UI with stubbed Tauri commands, and
+the public Vestige lab. Never capture a real customer's account.
+
+`public/video/lighthold-run.mp4` is a replay from the Lighthold pilot (`~/Projects/lighthold-pilot`,
+`movies/`). The numbers beside it on the home page belong to that run: change both together.
 
 ## Adding a page
 
